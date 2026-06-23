@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-navy-900 font-sans antialiased;
+    overflow-x: hidden; /* guard against accidental horizontal scroll on mobile */
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed dark:focus:ring-offset-navy-950;
+  }
+  .btn-gold {
+    @apply btn bg-gold-500 text-navy-900 hover:bg-gold-600 focus:ring-gold-500 shadow-gold;
+  }
+  .btn-navy {
+    @apply btn bg-navy-900 text-white hover:bg-navy-700 focus:ring-navy-900 dark:bg-navy-100 dark:text-navy-900 dark:hover:bg-white;
+  }
+  .btn-outline {
+    @apply btn border border-navy-900/20 bg-white text-navy-900 hover:border-gold-500 hover:text-gold-600 dark:border-navy-700 dark:bg-navy-800 dark:text-navy-100 dark:hover:border-gold-500;
+  }
+  .btn-ghost {
+    @apply btn text-navy-700 hover:bg-navy-50 dark:text-navy-200 dark:hover:bg-navy-800;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  /* Forms */
+  .input {
+    @apply w-full rounded-md border border-navy-100 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500;
+    @apply dark:border-navy-700 dark:bg-navy-800 dark:text-navy-100 dark:placeholder:text-navy-100/30;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-200;
+  }
+  .form-error {
+    @apply mt-1 text-xs text-red-600 dark:text-red-400;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-xl border border-navy-100 bg-white shadow-sm transition-colors dark:border-navy-700/70 dark:bg-navy-900;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .section {
+    @apply py-16 sm:py-24;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-widest text-gold-600 dark:text-gold-400;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Dark-mode overrides for raw utility classes used across pages.
+   Descendant selectors (.dark .x) out-rank single-class utilities, so page
+   content adapts without editing every component. Brand-dark surfaces
+   (navbar, sidebar, hero) intentionally stay dark in both themes.
+   ────────────────────────────────────────────────────────────────────────── */
+.dark .bg-white { background-color: #0f172a; }
+.dark .bg-white\/90 { background-color: rgba(15, 23, 42, 0.9); }
+
+.dark .text-navy-900 { color: #f1f5f9; }
+.dark .text-navy-900\/80 { color: rgba(241, 245, 249, 0.8); }
+.dark .text-navy-900\/40 { color: rgba(241, 245, 249, 0.4); }
+.dark .text-navy-700 { color: #cbd5e1; }
+.dark .text-navy-700\/90 { color: rgba(203, 213, 225, 0.9); }
+.dark .text-navy-700\/80 { color: rgba(203, 213, 225, 0.8); }
+.dark .text-navy-700\/70 { color: rgba(203, 213, 225, 0.7); }
+.dark .text-navy-700\/60 { color: rgba(148, 163, 184, 0.85); }
+.dark .text-navy-700\/50 { color: rgba(148, 163, 184, 0.7); }
+.dark .text-navy-700\/40 { color: rgba(148, 163, 184, 0.55); }
+
+.dark .border-navy-100 { border-color: #1e293b; }
+.dark .border-navy-50 { border-color: #172033; }
+.dark .border-navy-900\/20 { border-color: rgba(203, 213, 225, 0.2); }
+.dark .divide-navy-50 > :not([hidden]) ~ :not([hidden]) { border-color: #172033; }
+
+.dark .bg-navy-50 { background-color: #162033; }
+.dark .bg-navy-50\/30 { background-color: rgba(22, 32, 51, 0.4); }
+.dark .bg-navy-50\/40 { background-color: rgba(22, 32, 51, 0.5); }
+.dark .bg-navy-50\/50 { background-color: rgba(22, 32, 51, 0.55); }
+.dark .bg-navy-50\/60 { background-color: rgba(22, 32, 51, 0.6); }
+
+.dark .hover\:bg-navy-50:hover { background-color: #162033; }
+.dark .hover\:bg-navy-50\/40:hover { background-color: rgba(22, 32, 51, 0.5); }
+
+/* ── Decorative animations & helpers ── */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Animated gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(100deg, #b8932a, #f6e6a6, #D4AF37, #b8932a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 5s ease infinite;
+}
+
+/* Animated emerald gradient text */
+.text-gradient-emerald {
+  background: linear-gradient(100deg, #047857, #34d399, #059669, #047857);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 5s ease infinite;
+}
+
+/* Card that lifts and glows in brand gold on hover */
+.card-glow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 18px 40px -12px rgba(212, 175, 55, 0.45);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+/* Thin accent bar that grows on hover (place inside a relative parent) */
+.accent-bar {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
+.group:hover .accent-bar { transform: scaleX(1); }
+
+/* Shimmer sweep overlay for buttons / banners */
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.shimmer:hover::after { animation: shimmer 0.9s ease; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.dark ::-webkit-scrollbar-track { background: #0f172a; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }

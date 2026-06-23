@@ -1,0 +1,55 @@
+# AR LEGAL — Render Blueprint
+# ----------------------------------------------------------------------------
+# Deploy: in Render, New → Blueprint → connect this repo. Then set the values
+# marked "sync: false" in the dashboard:
+#   • ar-legal-api  → MONGO_URI, CLIENT_URL (= the deployed web URL)
+#   • ar-legal-web  → VITE_API_URL (= the api URL + /api/v1)
+# After the first deploy, open the API shell and run `npm run seed` once.
+# ----------------------------------------------------------------------------
+services:
+  # ---------- Backend API (Node/Express) ----------
+  - type: web
+    name: ar-legal-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_COOKIE_EXPIRES_DAYS
+        value: "7"
+      - key: MAX_FILE_SIZE_MB
+        value: "15"
+      - key: JWT_SECRET
+        generateValue: true        # Render generates a strong secret
+      - key: MONGO_URI
+        sync: false                # paste your Atlas connection string
+      - key: CLIENT_URL
+        sync: false                # https://ar-legal-web.onrender.com
+
+  # ---------- Frontend (Vite static site) ----------
+  - type: web
+    name: ar-legal-web
+    runtime: static
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: VITE_API_URL
+        sync: false                # https://ar-legal-api.onrender.com/api/v1
+    routes:
+      - type: rewrite              # SPA fallback for client-side routing
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
