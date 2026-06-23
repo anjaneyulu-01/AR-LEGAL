@@ -1,7 +1,22 @@
+# Dependencies
 node_modules/
-dist/
+
+# Environment / secrets
 .env
-.env.local
-*.log
-.DS_Store
+.env.*
+!.env.example
+
+# Build output
+dist/
 .vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

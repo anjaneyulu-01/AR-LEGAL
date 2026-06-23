@@ -1,10 +1,26 @@
+# Dependencies
 node_modules/
+
+# Environment / secrets
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+
+# Uploaded files (ephemeral; not source-controlled)
 src/uploads/*
 !src/uploads/.gitkeep
+
+# Logs
 *.log
 npm-debug.log*
-.DS_Store
-coverage/
+
+# Build / coverage
 dist/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
