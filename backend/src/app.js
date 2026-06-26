@@ -62,6 +62,9 @@ app.get('/health', (req, res) =>
   res.json({ success: true, service: 'AR LEGAL API', env: config.env, time: new Date().toISOString() })
 );
 
+/* ---------- Uptime ping (UptimeRobot) ---------- */
+app.get('/ping', (req, res) => res.status(200).send('pong'));
+
 /* ---------- API routes ---------- */
 app.use('/api/v1', routes);
 
