@@ -51,13 +51,6 @@ export default function Login() {
           {isSubmitting ? <Spinner size="sm" /> : 'Sign in'}
         </button>
       </form>
-
-      <div className="mt-6 rounded-lg bg-navy-50 p-4 text-xs text-navy-700/80">
-        <p className="font-semibold text-navy-900">Demo accounts (after seeding):</p>
-        <p className="mt-1">Admin: admin@arlegal.in</p>
-        <p>Client: client@arlegal.in</p>
-        <p>Password: Admin@12345</p>
-      </div>
     </AuthShell>
   );
 }
